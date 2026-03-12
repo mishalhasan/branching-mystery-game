@@ -36,18 +36,21 @@ const storyNodes = {
   start: {
     id: "start",
     text: "You arrive at the bank after a mysterious explosion. Smoke drifts from the main vault area, and alarms are still ringing. Your job: find out who is responsible.",
+    ip: 0,
     choices: [
       {
         text: "Investigate the vault area",
         nextId: "vault-scene",
         cc: 0,
-        ip: 0,
+        evidence: null,
+        gainsText: null,
       },
       {
-        text: "Check in with the bank manager",
+        text: "Question the Bank Manager",
         nextId: "manager-scene",
         cc: 0,
-        ip: 0,
+        evidence: null,
+        gainsText: null,
       },
     ],
     isEnding: false,
@@ -56,12 +59,12 @@ const storyNodes = {
   "manager-scene": {
     id: "manager-scene",
     text: "Smoke still drifts through the lobby as alarms blare. You find the bank manager near the reception, nervously paging through scattered papers and glancing at the damaged vault. She seems startled by your arrival but knows you’re here to investigate.",
+    ip: 10,
     choices: [
       {
         text: "Ask about historical records of the building",
         nextId: "marcus-scene",
-        cc: 14,
-        ip: 14,
+        cc: 15,
         evidence: "construction_records",
         gainsText:
           "Amidst the chaos, she hands over old building plans, showing maintenance corridors and storage areas. This gives context for where valuables might have been temporarily kept.",
@@ -69,9 +72,8 @@ const storyNodes = {
       {
         text: "Inquire about unusual activities or chambers",
         nextId: "marcus-scene",
-        cc: 0,
-        ip: 5,
-        evidence: null, //"chamber_hint",
+        cc: 5,
+        evidence: null,
         gainsText:
           "She mentions a rarely used chamber but offers few details. You note this for possible connections later.",
       },
@@ -82,21 +84,20 @@ const storyNodes = {
   "vault-scene": {
     id: "vault-scene",
     text: "After navigating through the smoke-filled lobby, you make your way toward the vault area. The floor is dimly lit, and you notice scuff marks along the polished surface. Something seems off about the arrangement of carts and the maintenance corridors nearby.",
+    ip: 30,
     choices: [
       {
         text: "Examine the grooves carefully",
         nextId: "hidden-passage-scene",
-        cc: 14,
-        ip: 14,
+        cc: 45,
         evidence: "vault_grooves",
         gainsText:
           "The grooves suggest carts were moved recently in a deliberate pattern, possibly guiding something toward a hidden area.",
       },
       {
-        text: "Look around the vault area quietly",
+        text: "Look around the vault area cautiously",
         nextId: "hidden-passage-scene",
-        cc: 0,
-        ip: 5,
+        cc: 15,
         evidence: "vault_dust_marks",
         gainsText:
           "You notice the lack of dust and faint scuff marks, hinting that something unusual occurred here recently.",
@@ -107,13 +108,13 @@ const storyNodes = {
 
   "marcus-scene": {
     id: "marcus-scene",
-    text: "Following your leads, you enter the bank’s security office. Monitors flicker with static, and Marcus, the security guard, sits hunched over logs and empty coffee cups. He glances up, wary, clearly tense after the explosion. It’s obvious he knows more than he’s letting on.",
+    text: "While exploring the bank, you find the security office. Monitors flicker with static, and Marcus, the security guard, sits hunched over logs and empty coffee cups. He glances up, wary, clearly tense after the explosion. It’s obvious he knows more than he’s letting on.",
+    ip: 10,
     choices: [
       {
         text: "Ask about the camera footage around the vault",
         nextId: "tony-scene",
-        cc: 14,
-        ip: 14,
+        cc: 15,
         evidence: "camera_logs",
         gainsText:
           "Marcus reluctantly shows you the camera logs. Several key gaps hint that someone tampered with the footage before the explosion.",
@@ -121,8 +122,7 @@ const storyNodes = {
       {
         text: "Ask about access logs or unusual activity",
         nextId: "tony-scene",
-        cc: 0,
-        ip: 5,
+        cc: 5,
         evidence: "access_logs",
         gainsText:
           "He points out frequent access by certain employees, including someone you haven’t met yet. The pattern raises questions about who had opportunities.",
@@ -134,21 +134,20 @@ const storyNodes = {
   "tony-scene": {
     id: "tony-scene",
     text: "Following clues from Marcus, you track a path toward the maintenance area. As you navigate the narrow corridor, Tony, the custodian, appears and gestures for you to follow him — he seems eager to show you something in the dimly lit space.",
+    ip: 10,
     choices: [
       {
         text: "Ask Tony what he’s showing you",
         nextId: "hidden-passage-scene",
-        cc: 14,
-        ip: 14,
-        evidence: null, //"tony_explanation"
+        cc: 15,
+        evidence: null,
         gainsText:
           "Tony explains he noticed unusual activity near these barrels and wanted to point it out. His account is precise, almost too rehearsed.",
       },
       {
         text: "Quietly examine the area yourself",
         nextId: "hidden-passage-scene",
-        cc: 0,
-        ip: 5,
+        cc: 5,
         evidence: "suspicious_barrels",
         gainsText:
           "You notice barrels and carts arranged deliberately. Something seems hidden here, but the exact purpose isn’t clear.",
@@ -160,12 +159,12 @@ const storyNodes = {
   "hidden-passage-scene": {
     id: "hidden-passage-scene",
     text: "While exploring a dimly lit maintenance corridor, you notice a narrow hidden passage tucked behind some old shelving. Faint scuff marks on the floor seem to lead away from the vault area, as if someone wanted to draw attention elsewhere. The air smells faintly of metal polish.",
+    ip: 20,
     choices: [
       {
         text: "Follow the scuff marks into the passage",
         nextId: "loading-dock-scene",
-        cc: 20,
-        ip: 15,
+        cc: 25,
         evidence: "missing_gold",
         gainsText:
           "The scuff marks lead to a small storage alcove — the gold that was once here is now gone. Someone moved it recently, suggesting the vault explosion may have been a distraction.",
@@ -174,8 +173,7 @@ const storyNodes = {
         text: "Examine nearby maintenance supplies",
         nextId: "loading-dock-scene",
         cc: 10,
-        ip: 10,
-        evidence: null, // "maintenance_supplies"
+        evidence: null,
         gainsText:
           "Neatly arranged cleaning supplies suggest a methodical approach, but it’s unclear who could have used them.",
       },
@@ -186,12 +184,12 @@ const storyNodes = {
   "loading-dock-scene": {
     id: "loading-dock-scene",
     text: "At the loading dock, the area is quiet. Empty carts and scattered packing materials suggest something was moved in a hurry. Among the mess, a specialized maintenance key and a custom floor-polishing tool lie on the ground, the kind only custodians carry.",
+    ip: 20,
     choices: [
       {
         text: "Inspect the barrels near the dock",
         nextId: "phone-call-scene",
-        cc: 25,
-        ip: 20,
+        cc: 30,
         evidence: "tony's_tools",
         gainsText:
           "You recognize the custodian's maintenance key and floor-polishing tool. Someone with insider access — likely Tony — must have handled these barrels recently.",
@@ -199,9 +197,8 @@ const storyNodes = {
       {
         text: "Check the empty crates and packing materials",
         nextId: "phone-call-scene",
-        cc: 15,
-        ip: 20,
-        evidence: null, //"recent_movement"
+        cc: 10,
+        evidence: null,
         gainsText:
           "The crates are empty, but the disturbed packaging indicates that something valuable was moved quickly — the gold is definitely gone.",
       },
@@ -212,22 +209,21 @@ const storyNodes = {
   "phone-call-scene": {
     id: "phone-call-scene",
     text: "Your phone buzzes — an incoming call from the bank manager. She sounds anxious and tells you directly: 'I think Marcus, the security guard, might have a connection to a historical society that's rumored to covet valuable artifacts. It could be related to the missing gold.'",
+    ip: 20,
     choices: [
       {
         text: "Take her tip seriously",
-        nextId: "police-intel-scene",
+        nextId: "final-accusation-scene", //DYNAMICALLY DETERMINED BASED ON CC ATM, if CC % >50 = police-intel scene else final-accusation-scene
         cc: 10,
-        ip: 10,
         evidence: "manager_tip",
         gainsText:
           "You decide Marcus's historical society connection is worth investigating. You plan to request a detailed background report on him to see if it sheds light on the gold's disappearance.",
       },
       {
         text: "Ignore the tip for now",
-        nextId: "police-intel-scene",
+        nextId: "final-accusation-scene", ///DYNAMICALLY DETERMINED BASED ON CC ATM, if CC % >50 = police-intel scene else final-accusation-scene
         cc: 20,
-        ip: 10,
-        evidence: "manager_tip_ignored",
+        evidence: null,
         gainsText:
           "You decide the manager’s tip might be just speculation. You make a note of it but focus on other leads, keeping an open mind for now.",
       },
@@ -238,12 +234,12 @@ const storyNodes = {
   "police-intel-scene": {
     id: "police-intel-scene",
     text: "Back at your desk, you review the case files and access logs. There’s a lot to sift through, and you need to decide which leads are worth pursuing first.",
+    ip: 0,
     choices: [
       {
         text: "Review Marcus’s background report",
         nextId: "final-accusation-scene",
         cc: 25,
-        ip: 15,
         evidence: "marcus_background",
         gainsText:
           "Marcus was once part of a historical society rumored to covet valuable artifacts. This raises questions about his possible motives.",
@@ -251,11 +247,19 @@ const storyNodes = {
       {
         text: "Review Tony’s recent activity",
         nextId: "final-accusation-scene",
-        cc: 25,
-        ip: 15,
+        cc: 10,
         evidence: "tony_suspicious_activity",
         gainsText:
           "Tony’s access card was used frequently just before the explosion, placing him near key areas at critical times.",
+      },
+      {
+        text: "Cross-reference the missing gold forensics",
+        nextId: "final-accusation-scene",
+        cc: 15,
+        evidence: "gold_forensics",
+        gainsText:
+          "Because you discovered the gold was missing earlier, you request a fast-tracked forensic report. It confirms traces of Tony's floor polish on the empty shelves.",
+        requires: "missing_gold",
       },
     ],
     isEnding: false,
@@ -263,28 +267,29 @@ const storyNodes = {
 
   "final-accusation-scene": {
     id: "final-accusation-scene",
-    text: "The investigation has reached a breaking point. You’ve followed one path, but pieces of the puzzle are still missing. Authorities are pushing for an immediate arrest. You have no choice but to point a finger — whether it’s the right one or not, the next move is yours.",
+    text: "The investigation has reached a breaking point. You’ve followed one path, and some pieces of the puzzle might be missing. But authorities are pushing for an immediate arrest. You have no choice but to point a finger — whether it’s the right one or not, the next move is yours.",
+    ip: 10,
     choices: [
       {
         text: "Accuse Tony, the custodian",
         nextId: "resolve-tony-accusation",
-        cc: 0,
-        ip: 0,
+        cc: 20,
         evidence: null,
+        gainsText: null,
       },
       {
         text: "Accuse Marcus, the security guard",
         nextId: "resolve-marcus-accusation",
         cc: 0,
-        ip: 0,
         evidence: null,
+        gainsText: null,
       },
       {
         text: "Accuse the Bank Manager",
         nextId: "resolve-manager-accusation",
         cc: 0,
-        ip: 0,
         evidence: null,
+        gainsText: null,
       },
     ],
     isEnding: false,
@@ -292,16 +297,22 @@ const storyNodes = {
 
   "resolve-tony-accusation": {
     id: "resolve-tony-accusation",
-    text: "You present the evidence against Tony: the maintenance key, the floor-polishing tool, scuff marks leading to the hidden passage, and suspicious access logs. Tony looks stunned, realizing the game is up.",
+    text: "You place Tony under arrest and present the evidence you’ve gathered. Stunned, he sees his scheme beginning to unravel.",
+    ip: 0,
     choices: [
       {
-        text: "Officially charge Tony",
-        nextId: null,
+        text: "View Final Case Report",
+        nextId: "ending-neutral", // DYNAMICALLY Determined during runTime based on player CC level, if >75% end-good, >50% end-neutral, else <50% end-bad
         cc: 0,
-        ip: 0,
         evidence: null,
-        gainsText:
-          "Following your gut leads to a breakthrough — Tony’s calm facade begins to crack, showing that your instincts were right.",
+        gainsText: null,
+      },
+      {
+        text: "See Case Resolution",
+        nextId: "ending-neutral",
+        cc: 0,
+        evidence: null,
+        gainsText: null,
       },
     ],
     isEnding: false,
@@ -310,37 +321,53 @@ const storyNodes = {
   "resolve-marcus-accusation": {
     id: "resolve-marcus-accusation",
     text: "You accuse Marcus, the security guard. He looks shocked, insisting he had nothing to do with the explosion. Tony watches silently from the shadows, and you notice a subtle smirk as you arrest Marcus.",
+    ip: 0,
     choices: [
       {
-        text: "Officially charge Marcus",
+        text: "View Final Case Report",
         nextId: "ending-bad",
         cc: 0,
-        ip: 0,
         evidence: null,
-        gainsText: "Arresting Marcus turns out to be a mistake.",
+        gainsText: null,
+      },
+      {
+        text: "See Case Resolution",
+        nextId: "ending-bad",
+        cc: 0,
+        evidence: null,
+        gainsText: null,
       },
     ],
-    isEnding: true,
+    isEnding: false,
   },
 
   "resolve-manager-accusation": {
     id: "resolve-manager-accusation",
     text: "You point your finger at the bank manager. She protests her innocence, but you proceed with the arrest.",
+    ip: 0,
     choices: [
       {
-        text: "Officially charge the bank manager",
+        text: "View Final Case Report",
         nextId: "ending-bad",
         cc: 0,
-        ip: 0,
         evidence: null,
-        gainsText: "Arresting the bank manager turns out to be a mistake.",
+        gainsText: null,
+      },
+      {
+        text: "See Case Resolution",
+        nextId: "ending-bad",
+        cc: 0,
+        evidence: null,
+        gainsText: null,
       },
     ],
+    isEnding: false,
   },
 
   "ending-good": {
     id: "ending-good",
-    text: "After careful investigation, all evidence points toward Tony. The gold was hidden temporarily in the secret passage, and the vault explosion served as a diversion. Tony is apprehended based on your findings, and the stolen gold is recovered. Marcus’s connection to the historical society was a red herring, misleading but ultimately irrelevant to the crime.",
+    text: "After careful further investigation, all evidence points toward Tony. The gold was hidden temporarily in the secret passage, and the vault explosion served as a diversion. Tony is apprehended based on your findings, and the stolen gold is recovered. Marcus’s connection to the historical society is another mystery for another day.",
+    ip: 0,
     choices: [],
     isEnding: true,
     endingTitle: "Culprit Caught, Gold Recovered!",
@@ -349,6 +376,7 @@ const storyNodes = {
   "ending-bad": {
     id: "ending-bad",
     text: "Your investigation fails to uncover enough evidence. Tony slips away with the gold, leaving unanswered questions. Marcus’s past raises suspicion, but the real crime remains unpunished.",
+    ip: 0,
     choices: [],
     isEnding: true,
     endingTitle: "Culprit Escapes ...",
@@ -357,6 +385,7 @@ const storyNodes = {
   "ending-neutral": {
     id: "ending-neutral",
     text: "You uncover pieces of the puzzle, but the evidence is inconclusive. The gold’s fate remains uncertain, and your investigation ends without a definitive resolution.",
+    ip: 0,
     choices: [],
     isEnding: true,
     endingTitle: "Unresolved Case",
@@ -374,8 +403,9 @@ const visitedScenes = [];
 const evidence = [];
 let case_confidence = 0;
 let investigation_progress = 0;
-const maxCC = 150;
-const maxIP = 50;
+const maxCC = 165;
+const maxIP = 100;
+let selectedChoice;
 
 // -------------------------------------------------------
 // YOUR FUNCTIONS
@@ -388,7 +418,22 @@ const maxIP = 50;
 // Returns the scene object for the given id.
 function getCurrentScene(sceneId) {
   // TODO: Return the scene from storyNodes using sceneId as the key
-  return storyNodes[sceneId];
+  // return storyNodes[sceneId];
+
+  const originalScene = storyNodes[sceneId];
+
+  // RETURNS updated scene with valid choices inside it
+  //To maintain game replay consistency, the choices in storyNodes isn't mutated, copying the original scene for managing dynamic choices.
+  // The copy returns with only the choices that meet requirement set in array.filter
+  // Array filter: checks if its a normal choice, i.e. not gated choice = no require key, if runs true (yes, normal choice), adds each choice to the new choices array, moves/breaks on to next choice due to return true (skips choice evidence check )
+  // or else if its a special choice, checks if the special choice requirement is fullfilled and if true(requirement is in evidence), then adds it to the new choices array or else discards that choice entirely
+  return {
+    ...originalScene,
+    choices: originalScene.choices.filter((choice) => {
+      if (!choice.requires) return true;
+      return evidence.includes(choice.requires);
+    }),
+  };
 }
 
 // displayScene(sceneId)
@@ -408,7 +453,15 @@ function displayScene(sceneId) {
 
   const scene = getCurrentScene(sceneId);
   console.log("=".repeat(180));
-  console.log(scene.text);
+  if (visitedScenes.length === 0) {
+    console.log(
+      `Case Confidence: 0%       Scenes Visited: 0       Investigation Progress: 0%`,
+    );
+  } else {
+    displayResults(selectedChoice, scene);
+  }
+  console.log("\n");
+  console.log(scene.text + "\n");
   if (scene.isEnding === true) {
     console.log("-- " + scene.endingTitle + " --");
   } else {
@@ -420,41 +473,50 @@ function displayScene(sceneId) {
 
 function calcPlayerConfidence(cc) {
   case_confidence += cc;
-  cc_percent = (case_confidence / maxCC) * 100;
-  return cc_percent;
+  return calcPercent(case_confidence, maxCC);
 }
 
 function calcPlayerProgres(ip) {
   investigation_progress += ip;
-  ip_percent = (investigation_progress / maxIP) * 100;
-  return ip_percent;
+  return calcPercent(investigation_progress, maxIP);
 }
 
-function findEnding(selectedChoice) {
-  let accused = playerAccused; // "tony", "marcus", or "manager"
-  let cc = playerCC; // player's Cleverness/Critical thinking score
+function calcPercent(num, max) {
+  const num_percent = Math.round((num / max) * 100);
+  return Math.min(100, num_percent);
+}
 
-  let nextSceneId = selectedChoice.nextId;
+function findTonyEnding(scene) {
+  const cc = calcPercent(case_confidence, maxCC);
 
-  switch (accused) {
-    case "tony":
-      if (cc >= 80) {
-        nextSceneId = "ending-good"; // Tony caught, gold recovered
-      } else if (cc >= 50) {
-        nextSceneId = "ending-neutral"; // Tony caught, gold partially recovered
-      } else {
-        nextSceneId = "ending-bad"; // Tony escapes with gold
-      }
-      break;
+  if (scene.id.includes("tony")) {
+    if (cc >= 75) {
+      return "ending-good"; // Tony caught, gold recovered
+    } else if (cc >= 50) {
+      return "ending-neutral"; // Tony caught, gold partially recovered
+    } else {
+      return "ending-bad"; // Tony escapes with gold
+    }
+  }
+  return "ending-neutral"; //Safe-fallback
+}
 
-    case "marcus":
-    case "manager":
-      nextSceneId = "ending-bad"; // Wrong accusation, Tony escapes
-      break;
+function displayResults(sChoice, scene) {
+  //Print Case Progress
+  console.log(
+    `Case Confidence: ${calcPlayerConfidence(sChoice.cc)}%       Scenes visited: ${visitedScenes.length}       Investigation Progress: ${calcPlayerProgres(scene.ip)}%`,
+  );
 
-    default:
-      console.error("Invalid accused character");
-      nextSceneId = "ending-neutral"; // fallback
+  //Prints Evidence Array, if array empty prints 0
+  if (evidence.length !== 0) {
+    console.log("Evidence: " + evidence.join(", "));
+  } else {
+    console.log(`Evidence: 0`);
+  }
+
+  //Print Choice Results
+  if (sChoice.gainsText !== null) {
+    console.log("\n \n" + sChoice.gainsText);
   }
 }
 
@@ -469,25 +531,31 @@ function makeChoice(sceneId, choiceNumber) {
   // TODO: Return selectedChoice.nextId
 
   const scene = getCurrentScene(sceneId);
-  const selectedChoice = scene.choices[choiceNumber - 1];
-
-  if (selectedChoice.nextId === null) {
-    selectedChoice.nextId = "ending-neutral";
-  }
-
-  if (selectedChoice.evidence !== null || selectedChoice.evidence !== "") {
+  selectedChoice = scene.choices[choiceNumber - 1];
+  let nextSceneID = selectedChoice.nextId;
+  //Checks if evidence in a choice needs to be added to evidence array
+  if (selectedChoice.evidence !== null && selectedChoice.evidence !== "") {
     evidence.push(selectedChoice.evidence);
   }
 
-  console.log(
-    "Investigation Progress: " + calcPlayerProgres(selectedChoice.ip) + "%",
-  );
-  console.log(`Case Confidence: ${calcPlayerConfidence(selectedChoice.cc)}%`);
-  console.log(`${selectedChoice.gainsText}\n` + "Evidence: " + evidence);
+  //Checks if after phone call scene, police intel scene will be run
+  if (sceneId === "phone-call-scene") {
+    // Calculate what the CC will be once the display function runs
+    let projectedCC = case_confidence + selectedChoice.cc;
+    let projectedPercent = calcPercent(projectedCC, maxCC);
+
+    if (projectedPercent >= 50) {
+      nextSceneID = "police-intel-scene";
+    } else {
+      nextSceneID = "final-accusation-scene";
+    }
+  } else if (sceneId === "resolve-tony-accusation") {
+    nextSceneID = findTonyEnding(scene);
+  }
 
   visitedScenes.push(sceneId);
 
-  return selectedChoice.nextId;
+  return nextSceneID;
 }
 
 // restartGame()
@@ -499,6 +567,9 @@ function restartGame() {
 
   currentSceneId = "start";
   visitedScenes.length = 0;
+  evidence.length = 0;
+  investigation_progress = 0;
+  case_confidence = 0;
 }
 
 const { progress } = require("mocha/lib/reporters");
